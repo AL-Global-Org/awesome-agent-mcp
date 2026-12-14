@@ -1,0 +1,622 @@
+[
+ {
+  "id": "filesystem",
+  "name": "Filesystem",
+  "cat": "Core & reference",
+  "link": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+  "desc": "Read, write and search files inside directories you explicitly allow.",
+  "cmd": [
+   "npx",
+   "-y",
+   "@modelcontextprotocol/server-filesystem",
+   "/path/to/allowed/dir"
+  ],
+  "maint": "MCP reference server"
+ },
+ {
+  "id": "git",
+  "name": "Git",
+  "cat": "Core & reference",
+  "link": "https://github.com/modelcontextprotocol/servers/tree/main/src/git",
+  "desc": "Read, search and manipulate local Git repositories.",
+  "cmd": [
+   "uvx",
+   "mcp-server-git"
+  ],
+  "maint": "MCP reference server",
+  "note": "Requires `uv`."
+ },
+ {
+  "id": "memory",
+  "name": "Memory",
+  "cat": "Core & reference",
+  "link": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+  "desc": "A small knowledge-graph memory that persists between sessions of one client.",
+  "cmd": [
+   "npx",
+   "-y",
+   "@modelcontextprotocol/server-memory"
+  ],
+  "maint": "MCP reference server"
+ },
+ {
+  "id": "sequential-thinking",
+  "name": "Sequential Thinking",
+  "cat": "Core & reference",
+  "link": "https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking",
+  "desc": "A tool for breaking a problem into revisable reasoning steps.",
+  "cmd": [
+   "npx",
+   "-y",
+   "@modelcontextprotocol/server-sequential-thinking"
+  ],
+  "maint": "MCP reference server"
+ },
+ {
+  "id": "fetch",
+  "name": "Fetch",
+  "cat": "Core & reference",
+  "link": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch",
+  "desc": "Fetch a web page and return it as text the model can read.",
+  "cmd": [
+   "uvx",
+   "mcp-server-fetch"
+  ],
+  "maint": "MCP reference server",
+  "note": "Requires `uv`."
+ },
+ {
+  "id": "github",
+  "name": "GitHub",
+  "cat": "Dev & code",
+  "link": "https://github.com/github/github-mcp-server",
+  "desc": "Repos, issues, pull requests, Actions and code search through GitHub's hosted server.",
+  "url": "https://api.githubcopilot.com/mcp/",
+  "header": true,
+  "maint": "Official (GitHub)",
+  "auth": "Personal access token in an `Authorization: Bearer` header"
+ },
+ {
+  "id": "huggingface",
+  "name": "Hugging Face",
+  "cat": "Dev & code",
+  "link": "https://huggingface.co/docs/hub/agents-mcp",
+  "desc": "Search models, datasets, Spaces and papers on the Hub.",
+  "url": "https://huggingface.co/mcp",
+  "maint": "Official (Hugging Face)"
+ },
+ {
+  "id": "supabase",
+  "name": "Supabase",
+  "cat": "Databases",
+  "link": "https://supabase.com/docs/guides/getting-started/mcp",
+  "desc": "Manage projects, run SQL and apply migrations on Supabase.",
+  "url": "https://mcp.supabase.com/mcp",
+  "maint": "Official (Supabase)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "neon",
+  "name": "Neon",
+  "cat": "Databases",
+  "link": "https://neon.com/docs/ai/neon-mcp-server",
+  "desc": "Create Postgres projects and branches, run SQL and migrations on Neon.",
+  "url": "https://mcp.neon.tech/mcp",
+  "maint": "Official (Neon)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "planetscale",
+  "name": "PlanetScale",
+  "cat": "Databases",
+  "link": "https://planetscale.com/docs/connect/mcp",
+  "desc": "Inspect schemas and query PlanetScale databases.",
+  "url": "https://mcp.pscale.dev/mcp/planetscale",
+  "maint": "Official (PlanetScale)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "prisma",
+  "name": "Prisma Postgres",
+  "cat": "Databases",
+  "link": "https://www.prisma.io/docs/postgres/integrations/mcp-server",
+  "desc": "Create and manage Prisma Postgres databases from your agent.",
+  "url": "https://mcp.prisma.io/mcp",
+  "maint": "Official (Prisma)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "mongodb",
+  "name": "MongoDB",
+  "cat": "Databases",
+  "link": "https://github.com/mongodb-js/mongodb-mcp-server",
+  "desc": "Query MongoDB and Atlas, inspect collections and indexes.",
+  "cmd": [
+   "npx",
+   "-y",
+   "mongodb-mcp-server@latest",
+   "--readOnly"
+  ],
+  "env": [
+   "MDB_MCP_CONNECTION_STRING"
+  ],
+  "maint": "Official (MongoDB)",
+  "note": "`--readOnly` is on in this snippet; remove it to allow writes."
+ },
+ {
+  "id": "redis",
+  "name": "Redis",
+  "cat": "Databases",
+  "link": "https://github.com/redis/mcp-redis",
+  "desc": "Work with Redis data types and search from natural language.",
+  "cmd": [
+   "uvx",
+   "--from",
+   "redis-mcp-server@latest",
+   "redis-mcp-server",
+   "--url",
+   "redis://localhost:6379/0"
+  ],
+  "maint": "Official (Redis)",
+  "note": "Requires `uv`. Change the URL to your instance."
+ },
+ {
+  "id": "clickhouse",
+  "name": "ClickHouse",
+  "cat": "Databases",
+  "link": "https://github.com/ClickHouse/mcp-clickhouse",
+  "desc": "Run read queries and list databases and tables on ClickHouse.",
+  "cmd": [
+   "uv",
+   "run",
+   "--with",
+   "mcp-clickhouse",
+   "--python",
+   "3.12",
+   "mcp-clickhouse"
+  ],
+  "env": [
+   "CLICKHOUSE_HOST",
+   "CLICKHOUSE_PORT",
+   "CLICKHOUSE_USER",
+   "CLICKHOUSE_PASSWORD",
+   "CLICKHOUSE_SECURE"
+  ],
+  "maint": "Official (ClickHouse)",
+  "note": "Requires `uv`."
+ },
+ {
+  "id": "upstash",
+  "name": "Upstash",
+  "cat": "Databases",
+  "link": "https://github.com/upstash/mcp-server",
+  "desc": "Manage Upstash Redis and related services from your agent.",
+  "url": "https://mcp.upstash.com/mcp",
+  "maint": "Official (Upstash)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "motherduck",
+  "name": "DuckDB / MotherDuck",
+  "cat": "Databases",
+  "link": "https://github.com/motherduckdb/mcp-server-motherduck",
+  "desc": "Query local DuckDB files or MotherDuck from SQL.",
+  "cmd": [
+   "uvx",
+   "mcp-server-motherduck",
+   "--db-path",
+   ":memory:",
+   "--read-write",
+   "--allow-switch-databases"
+  ],
+  "maint": "Official (MotherDuck)",
+  "note": "Requires `uv`. Point `--db-path` at a `.duckdb` file or `md:` for MotherDuck (needs a `motherduck_token`)."
+ },
+ {
+  "id": "postgres",
+  "name": "Postgres MCP Pro",
+  "cat": "Databases",
+  "link": "https://github.com/crystaldba/postgres-mcp",
+  "desc": "Query plans, index tuning and health checks for any Postgres.",
+  "cmd": [
+   "uvx",
+   "postgres-mcp",
+   "--access-mode=unrestricted"
+  ],
+  "env": [
+   "DATABASE_URI"
+  ],
+  "maint": "Community (Crystal DBA)",
+  "note": "Requires `uv`. Use `--access-mode=restricted` for read-only."
+ },
+ {
+  "id": "context7",
+  "name": "Context7",
+  "cat": "Docs & knowledge",
+  "link": "https://github.com/upstash/context7",
+  "desc": "Pulls current, version-specific library docs into the prompt.",
+  "url": "https://mcp.context7.com/mcp",
+  "maint": "Official (Upstash)"
+ },
+ {
+  "id": "deepwiki",
+  "name": "DeepWiki",
+  "cat": "Docs & knowledge",
+  "link": "https://docs.devin.ai/work-with-devin/deepwiki-mcp",
+  "desc": "Ask questions about any public GitHub repo's generated wiki.",
+  "url": "https://mcp.deepwiki.com/mcp",
+  "maint": "Official (Cognition)"
+ },
+ {
+  "id": "mslearn",
+  "name": "Microsoft Learn",
+  "cat": "Docs & knowledge",
+  "link": "https://learn.microsoft.com/en-us/training/support/mcp",
+  "desc": "Search and fetch official Microsoft and Azure documentation.",
+  "url": "https://learn.microsoft.com/api/mcp",
+  "maint": "Official (Microsoft)"
+ },
+ {
+  "id": "cloudflare-docs",
+  "name": "Cloudflare Docs",
+  "cat": "Docs & knowledge",
+  "link": "https://github.com/cloudflare/mcp-server-cloudflare",
+  "desc": "Up-to-date Cloudflare reference documentation.",
+  "url": "https://docs.mcp.cloudflare.com/mcp",
+  "maint": "Official (Cloudflare)"
+ },
+ {
+  "id": "aws-docs",
+  "name": "AWS Documentation",
+  "cat": "Docs & knowledge",
+  "link": "https://github.com/awslabs/mcp/tree/main/src/aws-documentation-mcp-server",
+  "desc": "Search and read current AWS documentation and API references.",
+  "cmd": [
+   "uvx",
+   "awslabs.aws-documentation-mcp-server@latest"
+  ],
+  "env": [
+   "FASTMCP_LOG_LEVEL"
+  ],
+  "maint": "Official (AWS Labs)",
+  "note": "Requires `uv`. Set `FASTMCP_LOG_LEVEL=ERROR`."
+ },
+ {
+  "id": "playwright",
+  "name": "Playwright",
+  "cat": "Browser & web",
+  "link": "https://github.com/microsoft/playwright-mcp",
+  "desc": "Drive a real browser through accessibility snapshots.",
+  "cmd": [
+   "npx",
+   "-y",
+   "@playwright/mcp@latest"
+  ],
+  "maint": "Official (Microsoft)"
+ },
+ {
+  "id": "chrome-devtools",
+  "name": "Chrome DevTools",
+  "cat": "Browser & web",
+  "link": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+  "desc": "Debug, profile and inspect pages with Chrome DevTools.",
+  "cmd": [
+   "npx",
+   "-y",
+   "chrome-devtools-mcp@latest"
+  ],
+  "maint": "Official (Chrome DevTools team)"
+ },
+ {
+  "id": "firecrawl",
+  "name": "Firecrawl",
+  "cat": "Browser & web",
+  "link": "https://github.com/firecrawl/firecrawl-mcp-server",
+  "desc": "Scrape, crawl and extract structured data from websites.",
+  "cmd": [
+   "npx",
+   "-y",
+   "firecrawl-mcp@latest"
+  ],
+  "env": [
+   "FIRECRAWL_API_KEY"
+  ],
+  "maint": "Official (Firecrawl)"
+ },
+ {
+  "id": "apify",
+  "name": "Apify",
+  "cat": "Browser & web",
+  "link": "https://github.com/apify/apify-mcp-server",
+  "desc": "Run thousands of ready-made scrapers (Actors) from Apify Store.",
+  "url": "https://mcp.apify.com",
+  "maint": "Official (Apify)",
+  "auth": "OAuth or Apify API token"
+ },
+ {
+  "id": "exa",
+  "name": "Exa",
+  "cat": "Browser & web",
+  "link": "https://github.com/exa-labs/exa-mcp-server",
+  "desc": "Web and code search built for AI agents.",
+  "url": "https://mcp.exa.ai/mcp",
+  "maint": "Official (Exa)"
+ },
+ {
+  "id": "tavily",
+  "name": "Tavily",
+  "cat": "Browser & web",
+  "link": "https://github.com/tavily-ai/tavily-mcp",
+  "desc": "Search, extract and crawl the web.",
+  "url": "https://mcp.tavily.com/mcp",
+  "maint": "Official (Tavily)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "figma",
+  "name": "Figma",
+  "cat": "Design & content",
+  "link": "https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Figma-MCP-server",
+  "desc": "Bring Figma frames and design context into code generation.",
+  "url": "https://mcp.figma.com/mcp",
+  "maint": "Official (Figma)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "sanity",
+  "name": "Sanity",
+  "cat": "Design & content",
+  "link": "https://www.sanity.io/docs/ai/mcp-server",
+  "desc": "Query and edit content and schemas in a Sanity project.",
+  "url": "https://mcp.sanity.io",
+  "maint": "Official (Sanity)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "stripe",
+  "name": "Stripe",
+  "cat": "Payments & commerce",
+  "link": "https://docs.stripe.com/mcp",
+  "desc": "Manage customers, products, invoices and search Stripe docs.",
+  "url": "https://mcp.stripe.com",
+  "maint": "Official (Stripe)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "paypal",
+  "name": "PayPal",
+  "cat": "Payments & commerce",
+  "link": "https://docs.paypal.ai/developer/tools/ai/mcp-quickstart",
+  "desc": "Work with PayPal invoices, orders and payments.",
+  "url": "https://mcp.paypal.com/mcp",
+  "maint": "Official (PayPal)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "revenuecat",
+  "name": "RevenueCat",
+  "cat": "Payments & commerce",
+  "link": "https://www.revenuecat.com/docs/tools/mcp/setup",
+  "desc": "Configure in-app subscriptions, offerings and products.",
+  "url": "https://mcp.revenuecat.ai/mcp",
+  "maint": "Official (RevenueCat)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "sentry",
+  "name": "Sentry",
+  "cat": "Observability",
+  "link": "https://github.com/getsentry/sentry-mcp",
+  "desc": "Look up issues, events and traces from Sentry.",
+  "url": "https://mcp.sentry.dev/mcp",
+  "maint": "Official (Sentry)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "grafana",
+  "name": "Grafana",
+  "cat": "Observability",
+  "link": "https://github.com/grafana/mcp-grafana",
+  "desc": "Search dashboards, query Prometheus and Loki, inspect incidents.",
+  "cmd": [
+   "uvx",
+   "mcp-grafana"
+  ],
+  "env": [
+   "GRAFANA_URL",
+   "GRAFANA_SERVICE_ACCOUNT_TOKEN"
+  ],
+  "maint": "Official (Grafana Labs)",
+  "note": "Requires `uv`."
+ },
+ {
+  "id": "posthog",
+  "name": "PostHog",
+  "cat": "Observability",
+  "link": "https://posthog.com/docs/model-context-protocol",
+  "desc": "Query product analytics, feature flags and errors in PostHog.",
+  "url": "https://mcp.posthog.com/mcp",
+  "maint": "Official (PostHog)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "axiom",
+  "name": "Axiom",
+  "cat": "Observability",
+  "link": "https://axiom.co/docs/console/intelligence/mcp-server",
+  "desc": "Query logs and traces stored in Axiom.",
+  "url": "https://mcp.axiom.co/mcp",
+  "maint": "Official (Axiom)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "linear",
+  "name": "Linear",
+  "cat": "Productivity & comms",
+  "link": "https://linear.app/docs/mcp",
+  "desc": "Find, create and update Linear issues, projects and comments.",
+  "url": "https://mcp.linear.app/mcp",
+  "maint": "Official (Linear)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "notion",
+  "name": "Notion",
+  "cat": "Productivity & comms",
+  "link": "https://developers.notion.com/docs/mcp",
+  "desc": "Search and edit Notion pages and databases.",
+  "url": "https://mcp.notion.com/mcp",
+  "maint": "Official (Notion)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "atlassian",
+  "name": "Atlassian (Jira & Confluence)",
+  "cat": "Productivity & comms",
+  "link": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/",
+  "desc": "Jira and Confluence through Atlassian's remote server.",
+  "url": "https://mcp.atlassian.com/v2/mcp",
+  "maint": "Official (Atlassian)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "asana",
+  "name": "Asana",
+  "cat": "Productivity & comms",
+  "link": "https://developers.asana.com/docs/using-asanas-mcp-server",
+  "desc": "Tasks, projects and goals in Asana.",
+  "url": "https://mcp.asana.com/v2/mcp",
+  "maint": "Official (Asana)",
+  "auth": "OAuth",
+  "note": "The older v1 `/sse` endpoint has been shut down; use v2."
+ },
+ {
+  "id": "slack",
+  "name": "Slack",
+  "cat": "Productivity & comms",
+  "link": "https://docs.slack.dev/ai/slack-mcp-server/",
+  "desc": "Search and read channels and messages, and post when you allow it.",
+  "url": "https://mcp.slack.com/mcp",
+  "maint": "Official (Slack)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "todoist",
+  "name": "Todoist",
+  "cat": "Productivity & comms",
+  "link": "https://github.com/Doist/todoist-ai",
+  "desc": "Manage Todoist tasks and projects.",
+  "url": "https://ai.todoist.net/mcp",
+  "maint": "Official (Doist)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "clickup",
+  "name": "ClickUp",
+  "cat": "Productivity & comms",
+  "link": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server",
+  "desc": "Tasks, docs and chat in ClickUp.",
+  "url": "https://mcp.clickup.com/mcp",
+  "maint": "Official (ClickUp)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "intercom",
+  "name": "Intercom",
+  "cat": "Productivity & comms",
+  "link": "https://developers.intercom.com/docs/guides/mcp",
+  "desc": "Read conversations and contacts from Intercom for support work.",
+  "url": "https://mcp.intercom.com/mcp",
+  "maint": "Official (Intercom)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "resend",
+  "name": "Resend",
+  "cat": "Productivity & comms",
+  "link": "https://github.com/resend/mcp-send-email",
+  "desc": "Send and manage transactional email with Resend.",
+  "url": "https://mcp.resend.com/mcp",
+  "maint": "Official (Resend)",
+  "auth": "OAuth or API key",
+  "extra": "Self-host alternative: `claude mcp add resend -e RESEND_API_KEY=YOUR_KEY -- npx -y resend-mcp`"
+ },
+ {
+  "id": "airtable",
+  "name": "Airtable",
+  "cat": "Productivity & comms",
+  "link": "https://github.com/domdomegg/airtable-mcp-server",
+  "desc": "Read and write Airtable bases with a personal access token.",
+  "cmd": [
+   "npx",
+   "-y",
+   "airtable-mcp-server"
+  ],
+  "env": [
+   "AIRTABLE_API_KEY"
+  ],
+  "maint": "Community (domdomegg)"
+ },
+ {
+  "id": "cloudflare",
+  "name": "Cloudflare",
+  "cat": "Cloud & infra",
+  "link": "https://github.com/cloudflare/mcp",
+  "desc": "Reach the whole Cloudflare API with code execution through one server.",
+  "url": "https://mcp.cloudflare.com/mcp",
+  "maint": "Official (Cloudflare)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "vercel",
+  "name": "Vercel",
+  "cat": "Cloud & infra",
+  "link": "https://vercel.com/docs/mcp/vercel-mcp",
+  "desc": "Projects, deployments and logs on Vercel.",
+  "url": "https://mcp.vercel.com",
+  "maint": "Official (Vercel)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "netlify",
+  "name": "Netlify",
+  "cat": "Cloud & infra",
+  "link": "https://github.com/netlify/netlify-mcp",
+  "desc": "Create, deploy and manage Netlify sites.",
+  "cmd": [
+   "npx",
+   "-y",
+   "@netlify/mcp"
+  ],
+  "maint": "Official (Netlify)"
+ },
+ {
+  "id": "terraform",
+  "name": "Terraform",
+  "cat": "Cloud & infra",
+  "link": "https://github.com/hashicorp/terraform-mcp-server",
+  "desc": "Registry lookups for providers and modules, plus workspace tools.",
+  "cmd": [
+   "docker",
+   "run",
+   "-i",
+   "--rm",
+   "hashicorp/terraform-mcp-server"
+  ],
+  "maint": "Official (HashiCorp)",
+  "note": "Requires Docker."
+ },
+ {
+  "id": "kubernetes",
+  "name": "Kubernetes",
+  "cat": "Cloud & infra",
+  "link": "https://github.com/containers/kubernetes-mcp-server",
+  "desc": "Inspect and operate Kubernetes and OpenShift clusters.",
+  "cmd": [
+   "npx",
+   "-y",
+   "kubernetes-mcp-server@latest"
+  ],
+  "maint": "Community (containers org, Red Hat)"
+ }
+]
