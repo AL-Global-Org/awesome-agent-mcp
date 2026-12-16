@@ -1,6 +1,6 @@
 <p align="center">
-  <a href="https://runelay.com/?utm_source=github&utm_medium=readme&utm_campaign=awesome_agent_mcp">
-    <img src="assets/banner.svg" alt="Runelay: all your agents, one brain. One MCP endpoint with your accounts, memories and skills." width="100%">
+  <a href="https://runelay.cloud/start?utm_source=github&utm_medium=readme&utm_campaign=awesome_agent_mcp">
+    <img src="assets/banner.png" alt="Awesome Agent MCP. Click here to give every agent one MCP endpoint with runelay." width="100%">
   </a>
 </p>
 
