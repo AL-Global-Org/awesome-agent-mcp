@@ -8,7 +8,7 @@
 
 **Curated MCP servers that work across coding agents (Claude Code, Codex, Cursor, OpenCode, Gemini CLI, VS Code/Copilot and Windsurf) with copy-paste configs.**
 
-52 servers in 10 categories. Every entry was checked against the maintainer's own README or docs on 2026-12-14: the link exists, the install command or remote URL is the one they publish, and the project is not archived. Anything we could not verify was left out. Prefer remote servers with OAuth when the maintainer offers one: no key sits in a file on your disk.
+126 servers in 10 categories. The first 52 were checked against the maintainer's own README or docs on 2026-12-14: the link exists, the install command or remote URL is the one they publish, and the project is not archived. The 74 remote servers added on 2026-12-16 were checked on that day: the link returns 200 and shows the exact remote URL, and the URL answers like an MCP server (HTTP 200, or 401 with an OAuth challenge). Anything we could not verify was left out. Prefer remote servers with OAuth when the maintainer offers one: no key sits in a file on your disk.
 
 ## Contents
 
@@ -297,6 +297,18 @@ devin mcp add fetch -- uvx mcp-server-fetch
 |---|---|---|---|
 | [GitHub](https://github.com/github/github-mcp-server) | Repos, issues, pull requests, Actions and code search through GitHub's hosted server. | Official (GitHub) | Remote · Personal access token in an `Authorization: Bearer` header |
 | [Hugging Face](https://huggingface.co/docs/hub/agents-mcp) | Search models, datasets, Spaces and papers on the Hub. | Official (Hugging Face) | Remote |
+| [Arcjet](https://docs.arcjet.com/mcp-server) | Runtime security for your applications. | Official (Arcjet) | Remote · OAuth |
+| [Cypress](https://docs.cypress.io/cloud/integrations/cloud-mcp) | Test results and accessibility reports. | Official (Cypress) | Remote · OAuth or personal access token |
+| [Mapbox](https://docs.mapbox.com/location-ai/mcp-servers/mcp-server/) | Geocoding, routing and static maps. | Official (Mapbox) | Remote · OAuth |
+| [Stytch](https://stytch.com/docs/resources/workspace-management/stytch-mcp-server) | Users, organizations, sessions and authentication. | Official (Stytch) | Remote · OAuth |
+| [Roboflow](https://roboflow.com/mcp) | Vision projects, images, annotation and training. | Official (Roboflow) | Remote · OAuth |
+| [Extend](https://docs.extend.ai/mcp) | Turn documents into structured data. | Official (Extend) | Remote · OAuth |
+| [Opper](https://opper.ai/mcp) | Use the Opper AI gateway: models, keys and usage. | Official (Opper) | Remote · OAuth |
+| [cdbx](https://cdbx.ai/docs/how-to-use-cdbx/mcp-server) | Run code in sandboxes in many languages. | Official (cdbx) | Remote · OAuth or API key |
+| [Glide](https://www.glideapps.com/docs/mcp) | Projects, apps, data and workflows. | Official (Glide) | Remote · OAuth |
+| [Jam](https://jam.dev/docs/jam-mcp) | Bug reports, recordings, logs and requests. | Official (Jam) | Remote · OAuth |
+| [Anvil](https://www.useanvil.com/mcp/) | PDF filling, e-signatures and webforms. | Official (Anvil) | Remote · OAuth |
+| [Ipregistry](https://ipregistry.co/docs/mcp) | IP geolocation and network data. | Official (Ipregistry) | Remote · OAuth |
 
 <details>
 <summary><b>GitHub</b>: install</summary>
@@ -355,6 +367,354 @@ devin mcp add huggingface https://huggingface.co/mcp
 
 </details>
 
+<details>
+<summary><b>Arcjet</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http arcjet https://api.arcjet.com/mcp
+# Codex
+codex mcp add arcjet --url https://api.arcjet.com/mcp
+# OpenCode
+opencode mcp add arcjet --url https://api.arcjet.com/mcp
+# Gemini CLI
+gemini mcp add --transport http arcjet https://api.arcjet.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add arcjet https://api.arcjet.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "arcjet": {
+      "url": "https://api.arcjet.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Cypress</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http cypress https://mcp.cypress.io/mcp
+# Codex
+codex mcp add cypress --url https://mcp.cypress.io/mcp
+# OpenCode
+opencode mcp add cypress --url https://mcp.cypress.io/mcp
+# Gemini CLI
+gemini mcp add --transport http cypress https://mcp.cypress.io/mcp
+# Windsurf (Devin CLI)
+devin mcp add cypress https://mcp.cypress.io/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "cypress": {
+      "url": "https://mcp.cypress.io/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Mapbox</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http mapbox https://mcp.mapbox.com/mcp
+# Codex
+codex mcp add mapbox --url https://mcp.mapbox.com/mcp
+# OpenCode
+opencode mcp add mapbox --url https://mcp.mapbox.com/mcp
+# Gemini CLI
+gemini mcp add --transport http mapbox https://mcp.mapbox.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add mapbox https://mcp.mapbox.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "mapbox": {
+      "url": "https://mcp.mapbox.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Stytch</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http stytch https://mcp.stytch.dev/mcp
+# Codex
+codex mcp add stytch --url https://mcp.stytch.dev/mcp
+# OpenCode
+opencode mcp add stytch --url https://mcp.stytch.dev/mcp
+# Gemini CLI
+gemini mcp add --transport http stytch https://mcp.stytch.dev/mcp
+# Windsurf (Devin CLI)
+devin mcp add stytch https://mcp.stytch.dev/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "stytch": {
+      "url": "https://mcp.stytch.dev/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Roboflow</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http roboflow https://mcp.roboflow.com/mcp
+# Codex
+codex mcp add roboflow --url https://mcp.roboflow.com/mcp
+# OpenCode
+opencode mcp add roboflow --url https://mcp.roboflow.com/mcp
+# Gemini CLI
+gemini mcp add --transport http roboflow https://mcp.roboflow.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add roboflow https://mcp.roboflow.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "roboflow": {
+      "url": "https://mcp.roboflow.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Extend</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http extend https://mcp.extend.ai/mcp
+# Codex
+codex mcp add extend --url https://mcp.extend.ai/mcp
+# OpenCode
+opencode mcp add extend --url https://mcp.extend.ai/mcp
+# Gemini CLI
+gemini mcp add --transport http extend https://mcp.extend.ai/mcp
+# Windsurf (Devin CLI)
+devin mcp add extend https://mcp.extend.ai/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "extend": {
+      "url": "https://mcp.extend.ai/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Opper</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http opper https://api.opper.ai/mcp
+# Codex
+codex mcp add opper --url https://api.opper.ai/mcp
+# OpenCode
+opencode mcp add opper --url https://api.opper.ai/mcp
+# Gemini CLI
+gemini mcp add --transport http opper https://api.opper.ai/mcp
+# Windsurf (Devin CLI)
+devin mcp add opper https://api.opper.ai/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "opper": {
+      "url": "https://api.opper.ai/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>cdbx</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http cdbx https://cdbx.ai/api/mcp/server
+# Codex
+codex mcp add cdbx --url https://cdbx.ai/api/mcp/server
+# OpenCode
+opencode mcp add cdbx --url https://cdbx.ai/api/mcp/server
+# Gemini CLI
+gemini mcp add --transport http cdbx https://cdbx.ai/api/mcp/server
+# Windsurf (Devin CLI)
+devin mcp add cdbx https://cdbx.ai/api/mcp/server
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "cdbx": {
+      "url": "https://cdbx.ai/api/mcp/server"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Glide</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http glide https://mcp.glideapps.dev/mcp
+# Codex
+codex mcp add glide --url https://mcp.glideapps.dev/mcp
+# OpenCode
+opencode mcp add glide --url https://mcp.glideapps.dev/mcp
+# Gemini CLI
+gemini mcp add --transport http glide https://mcp.glideapps.dev/mcp
+# Windsurf (Devin CLI)
+devin mcp add glide https://mcp.glideapps.dev/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "glide": {
+      "url": "https://mcp.glideapps.dev/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Jam</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http jam https://mcp.jam.dev/mcp
+# Codex
+codex mcp add jam --url https://mcp.jam.dev/mcp
+# OpenCode
+opencode mcp add jam --url https://mcp.jam.dev/mcp
+# Gemini CLI
+gemini mcp add --transport http jam https://mcp.jam.dev/mcp
+# Windsurf (Devin CLI)
+devin mcp add jam https://mcp.jam.dev/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "jam": {
+      "url": "https://mcp.jam.dev/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Anvil</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http anvil https://mcp.useanvil.com
+# Codex
+codex mcp add anvil --url https://mcp.useanvil.com
+# OpenCode
+opencode mcp add anvil --url https://mcp.useanvil.com
+# Gemini CLI
+gemini mcp add --transport http anvil https://mcp.useanvil.com
+# Windsurf (Devin CLI)
+devin mcp add anvil https://mcp.useanvil.com
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "anvil": {
+      "url": "https://mcp.useanvil.com"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Ipregistry</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http ipregistry https://mcp.ipregistry.co/mcp
+# Codex
+codex mcp add ipregistry --url https://mcp.ipregistry.co/mcp
+# OpenCode
+opencode mcp add ipregistry --url https://mcp.ipregistry.co/mcp
+# Gemini CLI
+gemini mcp add --transport http ipregistry https://mcp.ipregistry.co/mcp
+# Windsurf (Devin CLI)
+devin mcp add ipregistry https://mcp.ipregistry.co/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "ipregistry": {
+      "url": "https://mcp.ipregistry.co/mcp"
+    }
+  }
+}
+```
+
+</details>
+
 
 ### Databases
 
@@ -370,6 +730,9 @@ devin mcp add huggingface https://huggingface.co/mcp
 | [Upstash](https://github.com/upstash/mcp-server) | Manage Upstash Redis and related services from your agent. | Official (Upstash) | Remote · OAuth |
 | [DuckDB / MotherDuck](https://github.com/motherduckdb/mcp-server-motherduck) | Query local DuckDB files or MotherDuck from SQL. | Official (MotherDuck) | Local |
 | [Postgres MCP Pro](https://github.com/crystaldba/postgres-mcp) | Query plans, index tuning and health checks for any Postgres. | Community (Crystal DBA) | Local · needs `DATABASE_URI` |
+| [Bitquery](https://docs.bitquery.io/docs/mcp/cursor/) | On-chain data across many blockchains. | Official (Bitquery) | Remote · OAuth |
+| [Softr](https://docs.softr.io/mcp/connect) | Databases, tables, fields and records. | Official (Softr) | Remote · OAuth |
+| [Knack](https://docs.knack.com/docs/mcp) | No-code databases, structure and records. | Official (Knack) | Remote · OAuth |
 
 <details>
 <summary><b>Supabase</b>: install</summary>
@@ -709,6 +1072,93 @@ gemini mcp add -e DATABASE_URI=YOUR_DATABASE_URI postgres uvx -- postgres-mcp --
 
 </details>
 
+<details>
+<summary><b>Bitquery</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http bitquery https://mcp.bitquery.io/mcp
+# Codex
+codex mcp add bitquery --url https://mcp.bitquery.io/mcp
+# OpenCode
+opencode mcp add bitquery --url https://mcp.bitquery.io/mcp
+# Gemini CLI
+gemini mcp add --transport http bitquery https://mcp.bitquery.io/mcp
+# Windsurf (Devin CLI)
+devin mcp add bitquery https://mcp.bitquery.io/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "bitquery": {
+      "url": "https://mcp.bitquery.io/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Softr</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http softr https://mcp.softr.io/mcp
+# Codex
+codex mcp add softr --url https://mcp.softr.io/mcp
+# OpenCode
+opencode mcp add softr --url https://mcp.softr.io/mcp
+# Gemini CLI
+gemini mcp add --transport http softr https://mcp.softr.io/mcp
+# Windsurf (Devin CLI)
+devin mcp add softr https://mcp.softr.io/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "softr": {
+      "url": "https://mcp.softr.io/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Knack</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http knack https://mcp.knack.com/mcp
+# Codex
+codex mcp add knack --url https://mcp.knack.com/mcp
+# OpenCode
+opencode mcp add knack --url https://mcp.knack.com/mcp
+# Gemini CLI
+gemini mcp add --transport http knack https://mcp.knack.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add knack https://mcp.knack.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "knack": {
+      "url": "https://mcp.knack.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
 
 ### Docs & knowledge
 
@@ -719,6 +1169,11 @@ gemini mcp add -e DATABASE_URI=YOUR_DATABASE_URI postgres uvx -- postgres-mcp --
 | [Microsoft Learn](https://learn.microsoft.com/en-us/training/support/mcp) | Search and fetch official Microsoft and Azure documentation. | Official (Microsoft) | Remote |
 | [Cloudflare Docs](https://github.com/cloudflare/mcp-server-cloudflare) | Up-to-date Cloudflare reference documentation. | Official (Cloudflare) | Remote |
 | [AWS Documentation](https://github.com/awslabs/mcp/tree/main/src/aws-documentation-mcp-server) | Search and read current AWS documentation and API references. | Official (AWS Labs) | Local |
+| [Mintlify](https://www.mintlify.com/blog/improved-admin-mcp) | Documentation, deployments and previews. | Official (Mintlify) | Remote · OAuth |
+| [Readwise Reader](https://readwise.io/mcp) | Saved documents, tags and reading. | Official (Readwise) | Remote · OAuth |
+| [Slite](https://slite.com/mcp) | Notes and your team's knowledge base. | Official (Slite) | Remote · OAuth |
+| [Astro Docs](https://docs.astro.build/en/guides/build-with-ai/) | Astro framework documentation. | Official (Astro) | Remote |
+| [Consensus](https://docs.consensus.app/consensus-mcp) | Search across research papers. | Official (Consensus) | Remote · OAuth |
 
 <details>
 <summary><b>Context7</b>: install</summary>
@@ -870,6 +1325,151 @@ devin mcp add aws-docs -- uvx awslabs.aws-documentation-mcp-server@latest
 
 </details>
 
+<details>
+<summary><b>Mintlify</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http mintlify https://mcp.mintlify.com
+# Codex
+codex mcp add mintlify --url https://mcp.mintlify.com
+# OpenCode
+opencode mcp add mintlify --url https://mcp.mintlify.com
+# Gemini CLI
+gemini mcp add --transport http mintlify https://mcp.mintlify.com
+# Windsurf (Devin CLI)
+devin mcp add mintlify https://mcp.mintlify.com
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "mintlify": {
+      "url": "https://mcp.mintlify.com"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Readwise Reader</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http readwise-reader https://mcp2.readwise.io/mcp
+# Codex
+codex mcp add readwise-reader --url https://mcp2.readwise.io/mcp
+# OpenCode
+opencode mcp add readwise-reader --url https://mcp2.readwise.io/mcp
+# Gemini CLI
+gemini mcp add --transport http readwise-reader https://mcp2.readwise.io/mcp
+# Windsurf (Devin CLI)
+devin mcp add readwise-reader https://mcp2.readwise.io/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "readwise-reader": {
+      "url": "https://mcp2.readwise.io/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Slite</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http slite https://api.slite.com/mcp
+# Codex
+codex mcp add slite --url https://api.slite.com/mcp
+# OpenCode
+opencode mcp add slite --url https://api.slite.com/mcp
+# Gemini CLI
+gemini mcp add --transport http slite https://api.slite.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add slite https://api.slite.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "slite": {
+      "url": "https://api.slite.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Astro Docs</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http astro-docs https://mcp.docs.astro.build/mcp
+# Codex
+codex mcp add astro-docs --url https://mcp.docs.astro.build/mcp
+# OpenCode
+opencode mcp add astro-docs --url https://mcp.docs.astro.build/mcp
+# Gemini CLI
+gemini mcp add --transport http astro-docs https://mcp.docs.astro.build/mcp
+# Windsurf (Devin CLI)
+devin mcp add astro-docs https://mcp.docs.astro.build/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "astro-docs": {
+      "url": "https://mcp.docs.astro.build/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Consensus</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http consensus https://mcp.consensus.app/mcp
+# Codex
+codex mcp add consensus --url https://mcp.consensus.app/mcp
+# OpenCode
+opencode mcp add consensus --url https://mcp.consensus.app/mcp
+# Gemini CLI
+gemini mcp add --transport http consensus https://mcp.consensus.app/mcp
+# Windsurf (Devin CLI)
+devin mcp add consensus https://mcp.consensus.app/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "consensus": {
+      "url": "https://mcp.consensus.app/mcp"
+    }
+  }
+}
+```
+
+</details>
+
 
 ### Browser & web
 
@@ -881,6 +1481,8 @@ devin mcp add aws-docs -- uvx awslabs.aws-documentation-mcp-server@latest
 | [Apify](https://github.com/apify/apify-mcp-server) | Run thousands of ready-made scrapers (Actors) from Apify Store. | Official (Apify) | Remote · OAuth or Apify API token |
 | [Exa](https://github.com/exa-labs/exa-mcp-server) | Web and code search built for AI agents. | Official (Exa) | Remote |
 | [Tavily](https://github.com/tavily-ai/tavily-mcp) | Search, extract and crawl the web. | Official (Tavily) | Remote · OAuth |
+| [Bright Data](https://brightdata.com/ai/mcp-server) | Web search, scraping and browsing. | Official (Bright Data) | Remote · OAuth or API key |
+| [Scrapfly](https://scrapfly.io/docs/mcp/getting-started) | Scraping with anti-bot bypass and screenshots. | Official (Scrapfly) | Remote · OAuth |
 
 <details>
 <summary><b>Playwright</b>: install</summary>
@@ -1069,6 +1671,64 @@ devin mcp add tavily https://mcp.tavily.com/mcp
 
 </details>
 
+<details>
+<summary><b>Bright Data</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http brightdata https://mcp.brightdata.com/mcp
+# Codex
+codex mcp add brightdata --url https://mcp.brightdata.com/mcp
+# OpenCode
+opencode mcp add brightdata --url https://mcp.brightdata.com/mcp
+# Gemini CLI
+gemini mcp add --transport http brightdata https://mcp.brightdata.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add brightdata https://mcp.brightdata.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "brightdata": {
+      "url": "https://mcp.brightdata.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Scrapfly</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http scrapfly https://mcp.scrapfly.io/mcp
+# Codex
+codex mcp add scrapfly --url https://mcp.scrapfly.io/mcp
+# OpenCode
+opencode mcp add scrapfly --url https://mcp.scrapfly.io/mcp
+# Gemini CLI
+gemini mcp add --transport http scrapfly https://mcp.scrapfly.io/mcp
+# Windsurf (Devin CLI)
+devin mcp add scrapfly https://mcp.scrapfly.io/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "scrapfly": {
+      "url": "https://mcp.scrapfly.io/mcp"
+    }
+  }
+}
+```
+
+</details>
+
 
 ### Design & content
 
@@ -1076,6 +1736,21 @@ devin mcp add tavily https://mcp.tavily.com/mcp
 |---|---|---|---|
 | [Figma](https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Figma-MCP-server) | Bring Figma frames and design context into code generation. | Official (Figma) | Remote · OAuth |
 | [Sanity](https://www.sanity.io/docs/ai/mcp-server) | Query and edit content and schemas in a Sanity project. | Official (Sanity) | Remote · OAuth |
+| [Webflow](https://webflow.com/blog/ai-mcp-servers) | Sites, pages and CMS collections. | Official (Webflow) | Remote · OAuth |
+| [CloudConvert](https://cloudconvert.com/docs/raw/integrations/mcp-server.md) | File conversion and optimization. | Official (CloudConvert) | Remote · OAuth |
+| [Felt](https://help.felt.com/felt-ai/mcp) | Maps, layers, elements and data sources. | Official (Felt) | Remote · OAuth |
+| [Descript](https://help.descript.com/api-and-mcp/mcp-custom) | Audio and video editing and transcripts. | Official (Descript) | Remote · OAuth |
+| [Eraser](https://docs.eraser.io/mcp) | Diagrams, files and folders. | Official (Eraser) | Remote · OAuth |
+| [ImageKit](https://imagekit.io/docs/build-with-ai) | Media files, folders, tags and cache. | Official (ImageKit) | Remote · OAuth |
+| [Kapwing](https://www.kapwing.com/mcp) | Video editing, captions, translation and dubbing. | Official (Kapwing) | Remote · OAuth |
+| [LottieFiles](https://lottiefiles.com/mcp) | Lottie animations, layers and video export. | Official (LottieFiles) | Remote · OAuth |
+| [Mobbin](https://mobbin.com/mcp.md) | Real app screens and flows. | Official (Mobbin) | Remote · OAuth |
+| [Whimsical](https://whimsical.com/integrations/mcp) | Flowcharts, mind maps and wireframes. | Official (Whimsical) | Remote · OAuth |
+| [Wix](https://dev.wix.com/docs/sdk/articles/use-the-wix-mcp/about-the-wix-mcp) | Sites, stores, bookings and CRM. | Official (Wix) | Remote · OAuth |
+| [WordPress.com](https://wordpress.com/ai/mcp/) | Sites, posts, pages, media and comments. | Official (Automattic) | Remote · OAuth |
+| [Magic Patterns](https://www.magicpatterns.com/docs/documentation/features/mcp-server/overview.md) | AI-made and edited interface designs. | Official (Magic Patterns) | Remote · OAuth |
+| [Agility CMS](https://agilitycms.com/docs/developers/agility-cms-mcp-server) | Site content, pages, models and assets. | Official (Agility CMS) | Remote · OAuth |
+| [Prismic](https://prismic.io/docs/ai) | Site content, assets and releases. | Official (Prismic) | Remote · OAuth |
 
 <details>
 <summary><b>Figma</b>: install</summary>
@@ -1135,6 +1810,441 @@ devin mcp add sanity https://mcp.sanity.io
 
 </details>
 
+<details>
+<summary><b>Webflow</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http webflow https://mcp.webflow.com/mcp
+# Codex
+codex mcp add webflow --url https://mcp.webflow.com/mcp
+# OpenCode
+opencode mcp add webflow --url https://mcp.webflow.com/mcp
+# Gemini CLI
+gemini mcp add --transport http webflow https://mcp.webflow.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add webflow https://mcp.webflow.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "webflow": {
+      "url": "https://mcp.webflow.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>CloudConvert</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http cloudconvert https://mcp.cloudconvert.com
+# Codex
+codex mcp add cloudconvert --url https://mcp.cloudconvert.com
+# OpenCode
+opencode mcp add cloudconvert --url https://mcp.cloudconvert.com
+# Gemini CLI
+gemini mcp add --transport http cloudconvert https://mcp.cloudconvert.com
+# Windsurf (Devin CLI)
+devin mcp add cloudconvert https://mcp.cloudconvert.com
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "cloudconvert": {
+      "url": "https://mcp.cloudconvert.com"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Felt</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http felt https://felt.com/mcp
+# Codex
+codex mcp add felt --url https://felt.com/mcp
+# OpenCode
+opencode mcp add felt --url https://felt.com/mcp
+# Gemini CLI
+gemini mcp add --transport http felt https://felt.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add felt https://felt.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "felt": {
+      "url": "https://felt.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Descript</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http descript https://api.descript.com/v2/mcp
+# Codex
+codex mcp add descript --url https://api.descript.com/v2/mcp
+# OpenCode
+opencode mcp add descript --url https://api.descript.com/v2/mcp
+# Gemini CLI
+gemini mcp add --transport http descript https://api.descript.com/v2/mcp
+# Windsurf (Devin CLI)
+devin mcp add descript https://api.descript.com/v2/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "descript": {
+      "url": "https://api.descript.com/v2/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Eraser</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http eraser https://app.eraser.io/api/mcp
+# Codex
+codex mcp add eraser --url https://app.eraser.io/api/mcp
+# OpenCode
+opencode mcp add eraser --url https://app.eraser.io/api/mcp
+# Gemini CLI
+gemini mcp add --transport http eraser https://app.eraser.io/api/mcp
+# Windsurf (Devin CLI)
+devin mcp add eraser https://app.eraser.io/api/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "eraser": {
+      "url": "https://app.eraser.io/api/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>ImageKit</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http imagekitio https://imagekit.io/mcp/dam
+# Codex
+codex mcp add imagekitio --url https://imagekit.io/mcp/dam
+# OpenCode
+opencode mcp add imagekitio --url https://imagekit.io/mcp/dam
+# Gemini CLI
+gemini mcp add --transport http imagekitio https://imagekit.io/mcp/dam
+# Windsurf (Devin CLI)
+devin mcp add imagekitio https://imagekit.io/mcp/dam
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "imagekitio": {
+      "url": "https://imagekit.io/mcp/dam"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Kapwing</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http kapwing https://www.kapwing.com/mcp
+# Codex
+codex mcp add kapwing --url https://www.kapwing.com/mcp
+# OpenCode
+opencode mcp add kapwing --url https://www.kapwing.com/mcp
+# Gemini CLI
+gemini mcp add --transport http kapwing https://www.kapwing.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add kapwing https://www.kapwing.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "kapwing": {
+      "url": "https://www.kapwing.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>LottieFiles</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http lottiefiles https://creator.mcp.lottiefiles.com/mcp
+# Codex
+codex mcp add lottiefiles --url https://creator.mcp.lottiefiles.com/mcp
+# OpenCode
+opencode mcp add lottiefiles --url https://creator.mcp.lottiefiles.com/mcp
+# Gemini CLI
+gemini mcp add --transport http lottiefiles https://creator.mcp.lottiefiles.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add lottiefiles https://creator.mcp.lottiefiles.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "lottiefiles": {
+      "url": "https://creator.mcp.lottiefiles.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Mobbin</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http mobbin https://api.mobbin.com/mcp
+# Codex
+codex mcp add mobbin --url https://api.mobbin.com/mcp
+# OpenCode
+opencode mcp add mobbin --url https://api.mobbin.com/mcp
+# Gemini CLI
+gemini mcp add --transport http mobbin https://api.mobbin.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add mobbin https://api.mobbin.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "mobbin": {
+      "url": "https://api.mobbin.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Whimsical</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http whimsical https://mcp.whimsical.com/mcp
+# Codex
+codex mcp add whimsical --url https://mcp.whimsical.com/mcp
+# OpenCode
+opencode mcp add whimsical --url https://mcp.whimsical.com/mcp
+# Gemini CLI
+gemini mcp add --transport http whimsical https://mcp.whimsical.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add whimsical https://mcp.whimsical.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "whimsical": {
+      "url": "https://mcp.whimsical.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Wix</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http wix https://mcp.wix.com/mcp
+# Codex
+codex mcp add wix --url https://mcp.wix.com/mcp
+# OpenCode
+opencode mcp add wix --url https://mcp.wix.com/mcp
+# Gemini CLI
+gemini mcp add --transport http wix https://mcp.wix.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add wix https://mcp.wix.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "wix": {
+      "url": "https://mcp.wix.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>WordPress.com</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http wordpresscom https://public-api.wordpress.com/wpcom/v2/mcp/v1
+# Codex
+codex mcp add wordpresscom --url https://public-api.wordpress.com/wpcom/v2/mcp/v1
+# OpenCode
+opencode mcp add wordpresscom --url https://public-api.wordpress.com/wpcom/v2/mcp/v1
+# Gemini CLI
+gemini mcp add --transport http wordpresscom https://public-api.wordpress.com/wpcom/v2/mcp/v1
+# Windsurf (Devin CLI)
+devin mcp add wordpresscom https://public-api.wordpress.com/wpcom/v2/mcp/v1
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "wordpresscom": {
+      "url": "https://public-api.wordpress.com/wpcom/v2/mcp/v1"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Magic Patterns</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http magic-patterns https://mcp.magicpatterns.com/mcp
+# Codex
+codex mcp add magic-patterns --url https://mcp.magicpatterns.com/mcp
+# OpenCode
+opencode mcp add magic-patterns --url https://mcp.magicpatterns.com/mcp
+# Gemini CLI
+gemini mcp add --transport http magic-patterns https://mcp.magicpatterns.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add magic-patterns https://mcp.magicpatterns.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "magic-patterns": {
+      "url": "https://mcp.magicpatterns.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Agility CMS</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http agilitycms https://mcp.agilitycms.com/api/mcp
+# Codex
+codex mcp add agilitycms --url https://mcp.agilitycms.com/api/mcp
+# OpenCode
+opencode mcp add agilitycms --url https://mcp.agilitycms.com/api/mcp
+# Gemini CLI
+gemini mcp add --transport http agilitycms https://mcp.agilitycms.com/api/mcp
+# Windsurf (Devin CLI)
+devin mcp add agilitycms https://mcp.agilitycms.com/api/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "agilitycms": {
+      "url": "https://mcp.agilitycms.com/api/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Prismic</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http prismic https://mcp.prismic.io/mcp
+# Codex
+codex mcp add prismic --url https://mcp.prismic.io/mcp
+# OpenCode
+opencode mcp add prismic --url https://mcp.prismic.io/mcp
+# Gemini CLI
+gemini mcp add --transport http prismic https://mcp.prismic.io/mcp
+# Windsurf (Devin CLI)
+devin mcp add prismic https://mcp.prismic.io/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "prismic": {
+      "url": "https://mcp.prismic.io/mcp"
+    }
+  }
+}
+```
+
+</details>
+
 
 ### Payments & commerce
 
@@ -1143,6 +2253,11 @@ devin mcp add sanity https://mcp.sanity.io
 | [Stripe](https://docs.stripe.com/mcp) | Manage customers, products, invoices and search Stripe docs. | Official (Stripe) | Remote · OAuth |
 | [PayPal](https://docs.paypal.ai/developer/tools/ai/mcp-quickstart) | Work with PayPal invoices, orders and payments. | Official (PayPal) | Remote · OAuth |
 | [RevenueCat](https://www.revenuecat.com/docs/tools/mcp/setup) | Configure in-app subscriptions, offerings and products. | Official (RevenueCat) | Remote · OAuth |
+| [ChartMogul](https://chartmogul.com/platform/mcp/) | Customers, subscriptions, invoices and metrics. | Official (ChartMogul) | Remote · OAuth |
+| [GoCardless](https://docs.gocardless.com/docs/developer-resources/mcp) | Direct debit and bank payments. | Official (GoCardless) | Remote · OAuth |
+| [Mercury](https://docs.mercury.com/reference/books-mcp-setup) | Accounts, balances, transactions and cards (read-only). | Official (Mercury) | Remote · OAuth |
+| [PocketSmith](https://developers.pocketsmith.com/docs/pocketsmith-mcp-server.md) | Accounts, transactions, categories and budgets. | Official (PocketSmith) | Remote · OAuth |
+| [Dodo Payments](https://docs.dodopayments.com/developer-resources/mcp-server) | Payments, subscriptions, customers and refunds. | Official (Dodo Payments) | Remote · OAuth |
 
 <details>
 <summary><b>Stripe</b>: install</summary>
@@ -1231,6 +2346,151 @@ devin mcp add revenuecat https://mcp.revenuecat.ai/mcp
 
 </details>
 
+<details>
+<summary><b>ChartMogul</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http chartmogul https://mcp.chartmogul.com
+# Codex
+codex mcp add chartmogul --url https://mcp.chartmogul.com
+# OpenCode
+opencode mcp add chartmogul --url https://mcp.chartmogul.com
+# Gemini CLI
+gemini mcp add --transport http chartmogul https://mcp.chartmogul.com
+# Windsurf (Devin CLI)
+devin mcp add chartmogul https://mcp.chartmogul.com
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "chartmogul": {
+      "url": "https://mcp.chartmogul.com"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>GoCardless</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http gocardless https://mcp.gocardless.com
+# Codex
+codex mcp add gocardless --url https://mcp.gocardless.com
+# OpenCode
+opencode mcp add gocardless --url https://mcp.gocardless.com
+# Gemini CLI
+gemini mcp add --transport http gocardless https://mcp.gocardless.com
+# Windsurf (Devin CLI)
+devin mcp add gocardless https://mcp.gocardless.com
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "gocardless": {
+      "url": "https://mcp.gocardless.com"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Mercury</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http mercury https://mcp.mercury.com/mcp
+# Codex
+codex mcp add mercury --url https://mcp.mercury.com/mcp
+# OpenCode
+opencode mcp add mercury --url https://mcp.mercury.com/mcp
+# Gemini CLI
+gemini mcp add --transport http mercury https://mcp.mercury.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add mercury https://mcp.mercury.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "mercury": {
+      "url": "https://mcp.mercury.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>PocketSmith</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http pocketsmith https://mcp.pocketsmith.com
+# Codex
+codex mcp add pocketsmith --url https://mcp.pocketsmith.com
+# OpenCode
+opencode mcp add pocketsmith --url https://mcp.pocketsmith.com
+# Gemini CLI
+gemini mcp add --transport http pocketsmith https://mcp.pocketsmith.com
+# Windsurf (Devin CLI)
+devin mcp add pocketsmith https://mcp.pocketsmith.com
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "pocketsmith": {
+      "url": "https://mcp.pocketsmith.com"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Dodo Payments</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http dodopayments https://mcp.dodopayments.com/mcp
+# Codex
+codex mcp add dodopayments --url https://mcp.dodopayments.com/mcp
+# OpenCode
+opencode mcp add dodopayments --url https://mcp.dodopayments.com/mcp
+# Gemini CLI
+gemini mcp add --transport http dodopayments https://mcp.dodopayments.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add dodopayments https://mcp.dodopayments.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "dodopayments": {
+      "url": "https://mcp.dodopayments.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
 
 ### Observability
 
@@ -1240,6 +2500,17 @@ devin mcp add revenuecat https://mcp.revenuecat.ai/mcp
 | [Grafana](https://github.com/grafana/mcp-grafana) | Search dashboards, query Prometheus and Loki, inspect incidents. | Official (Grafana Labs) | Local · needs `GRAFANA_URL`, `GRAFANA_SERVICE_ACCOUNT_TOKEN` |
 | [PostHog](https://posthog.com/docs/model-context-protocol) | Query product analytics, feature flags and errors in PostHog. | Official (PostHog) | Remote · OAuth |
 | [Axiom](https://axiom.co/docs/console/intelligence/mcp-server) | Query logs and traces stored in Axiom. | Official (Axiom) | Remote · OAuth |
+| [Better Stack](https://betterstack.com/docs/mcp/) | Monitors, incidents, logs and on-call. | Official (Better Stack) | Remote · OAuth or API token |
+| [Honeybadger](https://docs.honeybadger.io/tools/mcp/) | Errors, alarms, dashboards and projects. | Official (Honeybadger) | Remote · OAuth |
+| [Oh Dear](https://ohdear.app/docs/tools-and-sdks/mcp-server) | Uptime, SSL, broken links, DNS and status page. | Official (Oh Dear) | Remote · OAuth |
+| [Contentsquare](https://docs.contentsquare.com/en/mcp/) | Digital experience projects and metrics. | Official (Contentsquare) | Remote · OAuth |
+| [Databox](https://developers.databox.com/docs/mcp/setup) | Data sources, datasets and metrics. | Official (Databox) | Remote · OAuth |
+| [Fullstory](https://developer.fullstory.com/mcp/faq/) | Sessions, users, metrics and funnels. | Official (Fullstory) | Remote · OAuth |
+| [Mixpanel](https://docs.mixpanel.com/docs/mcp) | Funnels, retention, cohorts and dashboards. | Official (Mixpanel) | Remote · OAuth |
+| [Pendo](https://support.pendo.io/hc/en-us/articles/41102236924955-Connect-to-the-Pendo-MCP-server) | Product analytics, guides and feedback. | Official (Pendo) | Remote · OAuth |
+| [Honeycomb](https://docs.honeycomb.io/integrations/mcp/configuration-guide) | Datasets, queries, SLOs and triggers. | Official (Honeycomb) | Remote · OAuth |
+| [Logfire](https://pydantic.dev/docs/logfire/guides/mcp-server/) | Traces and metrics with SQL, dashboards and alerts. | Official (Pydantic) | Remote · OAuth |
+| [Amplitude](https://amplitude.com/docs/amplitude-ai/amplitude-mcp) | Charts, events, users and experiments. | Official (Amplitude) | Remote · OAuth |
 
 <details>
 <summary><b>Sentry</b>: install</summary>
@@ -1364,6 +2635,325 @@ devin mcp add axiom https://mcp.axiom.co/mcp
 
 </details>
 
+<details>
+<summary><b>Better Stack</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http betterstack https://mcp.betterstack.com
+# Codex
+codex mcp add betterstack --url https://mcp.betterstack.com
+# OpenCode
+opencode mcp add betterstack --url https://mcp.betterstack.com
+# Gemini CLI
+gemini mcp add --transport http betterstack https://mcp.betterstack.com
+# Windsurf (Devin CLI)
+devin mcp add betterstack https://mcp.betterstack.com
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "betterstack": {
+      "url": "https://mcp.betterstack.com"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Honeybadger</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http honeybadger https://mcp.honeybadger.io/mcp
+# Codex
+codex mcp add honeybadger --url https://mcp.honeybadger.io/mcp
+# OpenCode
+opencode mcp add honeybadger --url https://mcp.honeybadger.io/mcp
+# Gemini CLI
+gemini mcp add --transport http honeybadger https://mcp.honeybadger.io/mcp
+# Windsurf (Devin CLI)
+devin mcp add honeybadger https://mcp.honeybadger.io/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "honeybadger": {
+      "url": "https://mcp.honeybadger.io/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Oh Dear</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http ohdear https://ohdear.app/mcp
+# Codex
+codex mcp add ohdear --url https://ohdear.app/mcp
+# OpenCode
+opencode mcp add ohdear --url https://ohdear.app/mcp
+# Gemini CLI
+gemini mcp add --transport http ohdear https://ohdear.app/mcp
+# Windsurf (Devin CLI)
+devin mcp add ohdear https://ohdear.app/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "ohdear": {
+      "url": "https://ohdear.app/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Contentsquare</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http contentsquare https://api.contentsquare.com/mcp
+# Codex
+codex mcp add contentsquare --url https://api.contentsquare.com/mcp
+# OpenCode
+opencode mcp add contentsquare --url https://api.contentsquare.com/mcp
+# Gemini CLI
+gemini mcp add --transport http contentsquare https://api.contentsquare.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add contentsquare https://api.contentsquare.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "contentsquare": {
+      "url": "https://api.contentsquare.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Databox</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http databox https://mcp.databox.com/mcp
+# Codex
+codex mcp add databox --url https://mcp.databox.com/mcp
+# OpenCode
+opencode mcp add databox --url https://mcp.databox.com/mcp
+# Gemini CLI
+gemini mcp add --transport http databox https://mcp.databox.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add databox https://mcp.databox.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "databox": {
+      "url": "https://mcp.databox.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Fullstory</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http fullstory https://api.fullstory.com/mcp/fullstory
+# Codex
+codex mcp add fullstory --url https://api.fullstory.com/mcp/fullstory
+# OpenCode
+opencode mcp add fullstory --url https://api.fullstory.com/mcp/fullstory
+# Gemini CLI
+gemini mcp add --transport http fullstory https://api.fullstory.com/mcp/fullstory
+# Windsurf (Devin CLI)
+devin mcp add fullstory https://api.fullstory.com/mcp/fullstory
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "fullstory": {
+      "url": "https://api.fullstory.com/mcp/fullstory"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Mixpanel</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http mixpanel https://mcp.mixpanel.com/mcp
+# Codex
+codex mcp add mixpanel --url https://mcp.mixpanel.com/mcp
+# OpenCode
+opencode mcp add mixpanel --url https://mcp.mixpanel.com/mcp
+# Gemini CLI
+gemini mcp add --transport http mixpanel https://mcp.mixpanel.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add mixpanel https://mcp.mixpanel.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "mixpanel": {
+      "url": "https://mcp.mixpanel.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Pendo</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http pendo https://app.pendo.io/mcp/v0/shttp
+# Codex
+codex mcp add pendo --url https://app.pendo.io/mcp/v0/shttp
+# OpenCode
+opencode mcp add pendo --url https://app.pendo.io/mcp/v0/shttp
+# Gemini CLI
+gemini mcp add --transport http pendo https://app.pendo.io/mcp/v0/shttp
+# Windsurf (Devin CLI)
+devin mcp add pendo https://app.pendo.io/mcp/v0/shttp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "pendo": {
+      "url": "https://app.pendo.io/mcp/v0/shttp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Honeycomb</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http honeycomb https://mcp.honeycomb.io/mcp
+# Codex
+codex mcp add honeycomb --url https://mcp.honeycomb.io/mcp
+# OpenCode
+opencode mcp add honeycomb --url https://mcp.honeycomb.io/mcp
+# Gemini CLI
+gemini mcp add --transport http honeycomb https://mcp.honeycomb.io/mcp
+# Windsurf (Devin CLI)
+devin mcp add honeycomb https://mcp.honeycomb.io/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "honeycomb": {
+      "url": "https://mcp.honeycomb.io/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Logfire</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http logfire https://logfire-us.pydantic.dev/mcp
+# Codex
+codex mcp add logfire --url https://logfire-us.pydantic.dev/mcp
+# OpenCode
+opencode mcp add logfire --url https://logfire-us.pydantic.dev/mcp
+# Gemini CLI
+gemini mcp add --transport http logfire https://logfire-us.pydantic.dev/mcp
+# Windsurf (Devin CLI)
+devin mcp add logfire https://logfire-us.pydantic.dev/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "logfire": {
+      "url": "https://logfire-us.pydantic.dev/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Amplitude</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http amplitude https://mcp.amplitude.com/mcp
+# Codex
+codex mcp add amplitude --url https://mcp.amplitude.com/mcp
+# OpenCode
+opencode mcp add amplitude --url https://mcp.amplitude.com/mcp
+# Gemini CLI
+gemini mcp add --transport http amplitude https://mcp.amplitude.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add amplitude https://mcp.amplitude.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "amplitude": {
+      "url": "https://mcp.amplitude.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
 
 ### Productivity & comms
 
@@ -1379,6 +2969,20 @@ devin mcp add axiom https://mcp.axiom.co/mcp
 | [Intercom](https://developers.intercom.com/docs/guides/mcp) | Read conversations and contacts from Intercom for support work. | Official (Intercom) | Remote · OAuth |
 | [Resend](https://github.com/resend/mcp-send-email) | Send and manage transactional email with Resend. | Official (Resend) | Remote · OAuth or API key |
 | [Airtable](https://github.com/domdomegg/airtable-mcp-server) | Read and write Airtable bases with a personal access token. | Community (domdomegg) | Local · needs `AIRTABLE_API_KEY` |
+| [Fastmail](https://www.fastmail.com/blog/an-mcp-server-for-fastmail/) | Email, calendars and contacts. | Official (Fastmail) | Remote · OAuth |
+| [Fibery](https://fibery.com/features/mcp-server) | Spaces, databases, entities and documents. | Official (Fibery) | Remote · OAuth |
+| [Granola](https://www.granola.ai/mcp) | Meeting notes, transcripts and folders. | Official (Granola) | Remote · OAuth |
+| [SignNow](https://docs.signnow.com/docs/mcp-server) | Templates, documents and signatures. | Official (SignNow) | Remote · OAuth |
+| [Typeform](https://www.typeform.com/mcp) | Forms, responses and automations. | Official (Typeform) | Remote · OAuth |
+| [Attio](https://docs.attio.com/mcp/overview) | CRM contacts, companies, deals and lists. | Official (Attio) | Remote · OAuth |
+| [AWeber](https://www.aweber.com/ai/aweber-mcp.htm) | Lists, subscribers and email campaigns. | Official (AWeber) | Remote · OAuth |
+| [Bird](https://bird.com/ai/mcp) | Messaging, channels and contacts. | Official (Bird) | Remote · OAuth |
+| [Clay](https://university.clay.com/docs/connect-to-clay-mcp) | Routines, searches and prospecting tables. | Official (Clay) | Remote · OAuth |
+| [Common Room](https://www.commonroom.io/docs/using-common-room/mcp-server/) | Contacts, organizations, activities and segments. | Official (Common Room) | Remote · OAuth |
+| [MailerLite](https://developers.mailerlite.com/mcp) | Subscribers, groups, campaigns and automations. | Official (MailerLite) | Remote · OAuth |
+| [Woodpecker](https://developers.woodpecker.co/docs/mcp/connect-claude/) | Cold email campaigns, prospects and mailboxes. | Official (Woodpecker) | Remote · OAuth |
+| [UserJot](https://userjot.com/mcp) | Support, help articles and feature requests. | Official (UserJot) | Remote · OAuth |
+| [Dice](https://www.dice.com/about/mcp) | Tech jobs by role, company and location. | Official (Dice) | Remote |
 
 <details>
 <summary><b>Linear</b>: install</summary>
@@ -1679,6 +3283,412 @@ gemini mcp add -e AIRTABLE_API_KEY=YOUR_AIRTABLE_API_KEY airtable npx -- -y airt
 
 </details>
 
+<details>
+<summary><b>Fastmail</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http fastmail https://api.fastmail.com/mcp
+# Codex
+codex mcp add fastmail --url https://api.fastmail.com/mcp
+# OpenCode
+opencode mcp add fastmail --url https://api.fastmail.com/mcp
+# Gemini CLI
+gemini mcp add --transport http fastmail https://api.fastmail.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add fastmail https://api.fastmail.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "fastmail": {
+      "url": "https://api.fastmail.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Fibery</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http fibery https://mcp.fibery.io/mcp
+# Codex
+codex mcp add fibery --url https://mcp.fibery.io/mcp
+# OpenCode
+opencode mcp add fibery --url https://mcp.fibery.io/mcp
+# Gemini CLI
+gemini mcp add --transport http fibery https://mcp.fibery.io/mcp
+# Windsurf (Devin CLI)
+devin mcp add fibery https://mcp.fibery.io/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "fibery": {
+      "url": "https://mcp.fibery.io/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Granola</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http granola https://mcp.granola.ai/mcp
+# Codex
+codex mcp add granola --url https://mcp.granola.ai/mcp
+# OpenCode
+opencode mcp add granola --url https://mcp.granola.ai/mcp
+# Gemini CLI
+gemini mcp add --transport http granola https://mcp.granola.ai/mcp
+# Windsurf (Devin CLI)
+devin mcp add granola https://mcp.granola.ai/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "granola": {
+      "url": "https://mcp.granola.ai/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>SignNow</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http signnow https://mcp-server.signnow.com/mcp
+# Codex
+codex mcp add signnow --url https://mcp-server.signnow.com/mcp
+# OpenCode
+opencode mcp add signnow --url https://mcp-server.signnow.com/mcp
+# Gemini CLI
+gemini mcp add --transport http signnow https://mcp-server.signnow.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add signnow https://mcp-server.signnow.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "signnow": {
+      "url": "https://mcp-server.signnow.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Typeform</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http typeform https://api.typeform.com/mcp
+# Codex
+codex mcp add typeform --url https://api.typeform.com/mcp
+# OpenCode
+opencode mcp add typeform --url https://api.typeform.com/mcp
+# Gemini CLI
+gemini mcp add --transport http typeform https://api.typeform.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add typeform https://api.typeform.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "typeform": {
+      "url": "https://api.typeform.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Attio</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http attio https://mcp.attio.com/mcp
+# Codex
+codex mcp add attio --url https://mcp.attio.com/mcp
+# OpenCode
+opencode mcp add attio --url https://mcp.attio.com/mcp
+# Gemini CLI
+gemini mcp add --transport http attio https://mcp.attio.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add attio https://mcp.attio.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "attio": {
+      "url": "https://mcp.attio.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>AWeber</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http aweber https://mcp.aweber.com/mcp
+# Codex
+codex mcp add aweber --url https://mcp.aweber.com/mcp
+# OpenCode
+opencode mcp add aweber --url https://mcp.aweber.com/mcp
+# Gemini CLI
+gemini mcp add --transport http aweber https://mcp.aweber.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add aweber https://mcp.aweber.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "aweber": {
+      "url": "https://mcp.aweber.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Bird</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http bird https://mcp.bird.com
+# Codex
+codex mcp add bird --url https://mcp.bird.com
+# OpenCode
+opencode mcp add bird --url https://mcp.bird.com
+# Gemini CLI
+gemini mcp add --transport http bird https://mcp.bird.com
+# Windsurf (Devin CLI)
+devin mcp add bird https://mcp.bird.com
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "bird": {
+      "url": "https://mcp.bird.com"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Clay</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http clay https://api.clay.com/v3/mcp
+# Codex
+codex mcp add clay --url https://api.clay.com/v3/mcp
+# OpenCode
+opencode mcp add clay --url https://api.clay.com/v3/mcp
+# Gemini CLI
+gemini mcp add --transport http clay https://api.clay.com/v3/mcp
+# Windsurf (Devin CLI)
+devin mcp add clay https://api.clay.com/v3/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "clay": {
+      "url": "https://api.clay.com/v3/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Common Room</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http commonroom https://mcp.commonroom.io/mcp
+# Codex
+codex mcp add commonroom --url https://mcp.commonroom.io/mcp
+# OpenCode
+opencode mcp add commonroom --url https://mcp.commonroom.io/mcp
+# Gemini CLI
+gemini mcp add --transport http commonroom https://mcp.commonroom.io/mcp
+# Windsurf (Devin CLI)
+devin mcp add commonroom https://mcp.commonroom.io/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "commonroom": {
+      "url": "https://mcp.commonroom.io/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>MailerLite</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http mailerlite https://mcp.mailerlite.com/mcp
+# Codex
+codex mcp add mailerlite --url https://mcp.mailerlite.com/mcp
+# OpenCode
+opencode mcp add mailerlite --url https://mcp.mailerlite.com/mcp
+# Gemini CLI
+gemini mcp add --transport http mailerlite https://mcp.mailerlite.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add mailerlite https://mcp.mailerlite.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "mailerlite": {
+      "url": "https://mcp.mailerlite.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Woodpecker</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http woodpeckerco https://api.woodpecker.co/mcp/v1
+# Codex
+codex mcp add woodpeckerco --url https://api.woodpecker.co/mcp/v1
+# OpenCode
+opencode mcp add woodpeckerco --url https://api.woodpecker.co/mcp/v1
+# Gemini CLI
+gemini mcp add --transport http woodpeckerco https://api.woodpecker.co/mcp/v1
+# Windsurf (Devin CLI)
+devin mcp add woodpeckerco https://api.woodpecker.co/mcp/v1
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "woodpeckerco": {
+      "url": "https://api.woodpecker.co/mcp/v1"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>UserJot</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http userjot https://api.userjot.com/v1/mcp
+# Codex
+codex mcp add userjot --url https://api.userjot.com/v1/mcp
+# OpenCode
+opencode mcp add userjot --url https://api.userjot.com/v1/mcp
+# Gemini CLI
+gemini mcp add --transport http userjot https://api.userjot.com/v1/mcp
+# Windsurf (Devin CLI)
+devin mcp add userjot https://api.userjot.com/v1/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "userjot": {
+      "url": "https://api.userjot.com/v1/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Dice</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http dice https://mcp.dice.com/mcp
+# Codex
+codex mcp add dice --url https://mcp.dice.com/mcp
+# OpenCode
+opencode mcp add dice --url https://mcp.dice.com/mcp
+# Gemini CLI
+gemini mcp add --transport http dice https://mcp.dice.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add dice https://mcp.dice.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "dice": {
+      "url": "https://mcp.dice.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
 
 ### Cloud & infra
 
@@ -1689,6 +3699,13 @@ gemini mcp add -e AIRTABLE_API_KEY=YOUR_AIRTABLE_API_KEY airtable npx -- -y airt
 | [Netlify](https://github.com/netlify/netlify-mcp) | Create, deploy and manage Netlify sites. | Official (Netlify) | Local |
 | [Terraform](https://github.com/hashicorp/terraform-mcp-server) | Registry lookups for providers and modules, plus workspace tools. | Official (HashiCorp) | Local |
 | [Kubernetes](https://github.com/containers/kubernetes-mcp-server) | Inspect and operate Kubernetes and OpenShift clusters. | Community (containers org, Red Hat) | Local |
+| [DigitalOcean](https://docs.digitalocean.com/reference/mcp/configure-mcp/) | Droplets, databases, apps and networking. | Official (DigitalOcean) | Remote · OAuth |
+| [Kong Konnect](https://developer.konghq.com/konnect-platform/konnect-mcp/) | API gateways, routes, plugins and analytics. | Official (Kong) | Remote · OAuth |
+| [Mux](https://www.mux.com/docs/integrations/mcp-server) | Video, streaming and Mux API data. | Official (Mux) | Remote · OAuth |
+| [Cloudflare Bindings](https://github.com/cloudflare/mcp-server-cloudflare) | Workers, KV, R2 and D1. | Official (Cloudflare) | Remote · OAuth |
+| [Cloudflare Observability](https://github.com/cloudflare/mcp-server-cloudflare) | Worker logs and analytics. | Official (Cloudflare) | Remote · OAuth |
+| [Globalping](https://github.com/jsdelivr/globalping-mcp-server) | Network measurements from probes worldwide. | Official (Globalping) | Remote · OAuth |
+| [AWS Marketplace](https://docs.aws.amazon.com/marketplace/latest/developerguide/marketplace-mcp-server.html) | Marketplace software, data and services. | Official (AWS) | Remote |
 
 <details>
 <summary><b>Cloudflare</b>: install</summary>
@@ -1844,6 +3861,209 @@ devin mcp add kubernetes -- npx -y kubernetes-mcp-server@latest
         "-y",
         "kubernetes-mcp-server@latest"
       ]
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>DigitalOcean</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http digitalocean https://mcp.digitalocean.com/mcp
+# Codex
+codex mcp add digitalocean --url https://mcp.digitalocean.com/mcp
+# OpenCode
+opencode mcp add digitalocean --url https://mcp.digitalocean.com/mcp
+# Gemini CLI
+gemini mcp add --transport http digitalocean https://mcp.digitalocean.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add digitalocean https://mcp.digitalocean.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "digitalocean": {
+      "url": "https://mcp.digitalocean.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Kong Konnect</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http konghq https://global.mcp.konghq.com/
+# Codex
+codex mcp add konghq --url https://global.mcp.konghq.com/
+# OpenCode
+opencode mcp add konghq --url https://global.mcp.konghq.com/
+# Gemini CLI
+gemini mcp add --transport http konghq https://global.mcp.konghq.com/
+# Windsurf (Devin CLI)
+devin mcp add konghq https://global.mcp.konghq.com/
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "konghq": {
+      "url": "https://global.mcp.konghq.com/"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Mux</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http mux https://mcp.mux.com
+# Codex
+codex mcp add mux --url https://mcp.mux.com
+# OpenCode
+opencode mcp add mux --url https://mcp.mux.com
+# Gemini CLI
+gemini mcp add --transport http mux https://mcp.mux.com
+# Windsurf (Devin CLI)
+devin mcp add mux https://mcp.mux.com
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "mux": {
+      "url": "https://mcp.mux.com"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Cloudflare Bindings</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http cloudflare-bindings https://bindings.mcp.cloudflare.com/mcp
+# Codex
+codex mcp add cloudflare-bindings --url https://bindings.mcp.cloudflare.com/mcp
+# OpenCode
+opencode mcp add cloudflare-bindings --url https://bindings.mcp.cloudflare.com/mcp
+# Gemini CLI
+gemini mcp add --transport http cloudflare-bindings https://bindings.mcp.cloudflare.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add cloudflare-bindings https://bindings.mcp.cloudflare.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "cloudflare-bindings": {
+      "url": "https://bindings.mcp.cloudflare.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Cloudflare Observability</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http cloudflare-observability https://observability.mcp.cloudflare.com/mcp
+# Codex
+codex mcp add cloudflare-observability --url https://observability.mcp.cloudflare.com/mcp
+# OpenCode
+opencode mcp add cloudflare-observability --url https://observability.mcp.cloudflare.com/mcp
+# Gemini CLI
+gemini mcp add --transport http cloudflare-observability https://observability.mcp.cloudflare.com/mcp
+# Windsurf (Devin CLI)
+devin mcp add cloudflare-observability https://observability.mcp.cloudflare.com/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "cloudflare-observability": {
+      "url": "https://observability.mcp.cloudflare.com/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Globalping</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http globalping https://mcp.globalping.dev/mcp
+# Codex
+codex mcp add globalping --url https://mcp.globalping.dev/mcp
+# OpenCode
+opencode mcp add globalping --url https://mcp.globalping.dev/mcp
+# Gemini CLI
+gemini mcp add --transport http globalping https://mcp.globalping.dev/mcp
+# Windsurf (Devin CLI)
+devin mcp add globalping https://mcp.globalping.dev/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "globalping": {
+      "url": "https://mcp.globalping.dev/mcp"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>AWS Marketplace</b>: install</summary>
+
+```bash
+# Claude Code
+claude mcp add --transport http aws-marketplace https://marketplace-mcp.us-east-1.api.aws/mcp
+# Codex
+codex mcp add aws-marketplace --url https://marketplace-mcp.us-east-1.api.aws/mcp
+# OpenCode
+opencode mcp add aws-marketplace --url https://marketplace-mcp.us-east-1.api.aws/mcp
+# Gemini CLI
+gemini mcp add --transport http aws-marketplace https://marketplace-mcp.us-east-1.api.aws/mcp
+# Windsurf (Devin CLI)
+devin mcp add aws-marketplace https://marketplace-mcp.us-east-1.api.aws/mcp
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json  |  Windsurf: .devin/mcp_config.json  |  VS Code/Copilot: same shape plus "type" (see client setup)
+{
+  "mcpServers": {
+    "aws-marketplace": {
+      "url": "https://marketplace-mcp.us-east-1.api.aws/mcp"
     }
   }
 }

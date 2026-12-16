@@ -618,5 +618,742 @@
    "kubernetes-mcp-server@latest"
   ],
   "maint": "Community (containers org, Red Hat)"
+ },
+ {
+  "id": "webflow",
+  "name": "Webflow",
+  "cat": "Design & content",
+  "link": "https://webflow.com/blog/ai-mcp-servers",
+  "desc": "Sites, pages and CMS collections.",
+  "url": "https://mcp.webflow.com/mcp",
+  "maint": "Official (Webflow)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "arcjet",
+  "name": "Arcjet",
+  "cat": "Dev & code",
+  "link": "https://docs.arcjet.com/mcp-server",
+  "desc": "Runtime security for your applications.",
+  "url": "https://api.arcjet.com/mcp",
+  "maint": "Official (Arcjet)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "betterstack",
+  "name": "Better Stack",
+  "cat": "Observability",
+  "link": "https://betterstack.com/docs/mcp/",
+  "desc": "Monitors, incidents, logs and on-call.",
+  "url": "https://mcp.betterstack.com",
+  "maint": "Official (Better Stack)",
+  "auth": "OAuth or API token"
+ },
+ {
+  "id": "cypress",
+  "name": "Cypress",
+  "cat": "Dev & code",
+  "link": "https://docs.cypress.io/cloud/integrations/cloud-mcp",
+  "desc": "Test results and accessibility reports.",
+  "url": "https://mcp.cypress.io/mcp",
+  "maint": "Official (Cypress)",
+  "auth": "OAuth or personal access token"
+ },
+ {
+  "id": "digitalocean",
+  "name": "DigitalOcean",
+  "cat": "Cloud & infra",
+  "link": "https://docs.digitalocean.com/reference/mcp/configure-mcp/",
+  "desc": "Droplets, databases, apps and networking.",
+  "url": "https://mcp.digitalocean.com/mcp",
+  "maint": "Official (DigitalOcean)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "honeybadger",
+  "name": "Honeybadger",
+  "cat": "Observability",
+  "link": "https://docs.honeybadger.io/tools/mcp/",
+  "desc": "Errors, alarms, dashboards and projects.",
+  "url": "https://mcp.honeybadger.io/mcp",
+  "maint": "Official (Honeybadger)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "konghq",
+  "name": "Kong Konnect",
+  "cat": "Cloud & infra",
+  "link": "https://developer.konghq.com/konnect-platform/konnect-mcp/",
+  "desc": "API gateways, routes, plugins and analytics.",
+  "url": "https://global.mcp.konghq.com/",
+  "maint": "Official (Kong)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "mapbox",
+  "name": "Mapbox",
+  "cat": "Dev & code",
+  "link": "https://docs.mapbox.com/location-ai/mcp-servers/mcp-server/",
+  "desc": "Geocoding, routing and static maps.",
+  "url": "https://mcp.mapbox.com/mcp",
+  "maint": "Official (Mapbox)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "mintlify",
+  "name": "Mintlify",
+  "cat": "Docs & knowledge",
+  "link": "https://www.mintlify.com/blog/improved-admin-mcp",
+  "desc": "Documentation, deployments and previews.",
+  "url": "https://mcp.mintlify.com",
+  "maint": "Official (Mintlify)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "mux",
+  "name": "Mux",
+  "cat": "Cloud & infra",
+  "link": "https://www.mux.com/docs/integrations/mcp-server",
+  "desc": "Video, streaming and Mux API data.",
+  "url": "https://mcp.mux.com",
+  "maint": "Official (Mux)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "ohdear",
+  "name": "Oh Dear",
+  "cat": "Observability",
+  "link": "https://ohdear.app/docs/tools-and-sdks/mcp-server",
+  "desc": "Uptime, SSL, broken links, DNS and status page.",
+  "url": "https://ohdear.app/mcp",
+  "maint": "Official (Oh Dear)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "stytch",
+  "name": "Stytch",
+  "cat": "Dev & code",
+  "link": "https://stytch.com/docs/resources/workspace-management/stytch-mcp-server",
+  "desc": "Users, organizations, sessions and authentication.",
+  "url": "https://mcp.stytch.dev/mcp",
+  "maint": "Official (Stytch)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "fastmail",
+  "name": "Fastmail",
+  "cat": "Productivity & comms",
+  "link": "https://www.fastmail.com/blog/an-mcp-server-for-fastmail/",
+  "desc": "Email, calendars and contacts.",
+  "url": "https://api.fastmail.com/mcp",
+  "maint": "Official (Fastmail)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "fibery",
+  "name": "Fibery",
+  "cat": "Productivity & comms",
+  "link": "https://fibery.com/features/mcp-server",
+  "desc": "Spaces, databases, entities and documents.",
+  "url": "https://mcp.fibery.io/mcp",
+  "maint": "Official (Fibery)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "granola",
+  "name": "Granola",
+  "cat": "Productivity & comms",
+  "link": "https://www.granola.ai/mcp",
+  "desc": "Meeting notes, transcripts and folders.",
+  "url": "https://mcp.granola.ai/mcp",
+  "maint": "Official (Granola)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "readwise-reader",
+  "name": "Readwise Reader",
+  "cat": "Docs & knowledge",
+  "link": "https://readwise.io/mcp",
+  "desc": "Saved documents, tags and reading.",
+  "url": "https://mcp2.readwise.io/mcp",
+  "maint": "Official (Readwise)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "signnow",
+  "name": "SignNow",
+  "cat": "Productivity & comms",
+  "link": "https://docs.signnow.com/docs/mcp-server",
+  "desc": "Templates, documents and signatures.",
+  "url": "https://mcp-server.signnow.com/mcp",
+  "maint": "Official (SignNow)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "slite",
+  "name": "Slite",
+  "cat": "Docs & knowledge",
+  "link": "https://slite.com/mcp",
+  "desc": "Notes and your team's knowledge base.",
+  "url": "https://api.slite.com/mcp",
+  "maint": "Official (Slite)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "typeform",
+  "name": "Typeform",
+  "cat": "Productivity & comms",
+  "link": "https://www.typeform.com/mcp",
+  "desc": "Forms, responses and automations.",
+  "url": "https://api.typeform.com/mcp",
+  "maint": "Official (Typeform)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "cloudconvert",
+  "name": "CloudConvert",
+  "cat": "Design & content",
+  "link": "https://cloudconvert.com/docs/raw/integrations/mcp-server.md",
+  "desc": "File conversion and optimization.",
+  "url": "https://mcp.cloudconvert.com",
+  "maint": "Official (CloudConvert)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "chartmogul",
+  "name": "ChartMogul",
+  "cat": "Payments & commerce",
+  "link": "https://chartmogul.com/platform/mcp/",
+  "desc": "Customers, subscriptions, invoices and metrics.",
+  "url": "https://mcp.chartmogul.com",
+  "maint": "Official (ChartMogul)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "contentsquare",
+  "name": "Contentsquare",
+  "cat": "Observability",
+  "link": "https://docs.contentsquare.com/en/mcp/",
+  "desc": "Digital experience projects and metrics.",
+  "url": "https://api.contentsquare.com/mcp",
+  "maint": "Official (Contentsquare)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "databox",
+  "name": "Databox",
+  "cat": "Observability",
+  "link": "https://developers.databox.com/docs/mcp/setup",
+  "desc": "Data sources, datasets and metrics.",
+  "url": "https://mcp.databox.com/mcp",
+  "maint": "Official (Databox)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "felt",
+  "name": "Felt",
+  "cat": "Design & content",
+  "link": "https://help.felt.com/felt-ai/mcp",
+  "desc": "Maps, layers, elements and data sources.",
+  "url": "https://felt.com/mcp",
+  "maint": "Official (Felt)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "fullstory",
+  "name": "Fullstory",
+  "cat": "Observability",
+  "link": "https://developer.fullstory.com/mcp/faq/",
+  "desc": "Sessions, users, metrics and funnels.",
+  "url": "https://api.fullstory.com/mcp/fullstory",
+  "maint": "Official (Fullstory)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "mixpanel",
+  "name": "Mixpanel",
+  "cat": "Observability",
+  "link": "https://docs.mixpanel.com/docs/mcp",
+  "desc": "Funnels, retention, cohorts and dashboards.",
+  "url": "https://mcp.mixpanel.com/mcp",
+  "maint": "Official (Mixpanel)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "pendo",
+  "name": "Pendo",
+  "cat": "Observability",
+  "link": "https://support.pendo.io/hc/en-us/articles/41102236924955-Connect-to-the-Pendo-MCP-server",
+  "desc": "Product analytics, guides and feedback.",
+  "url": "https://app.pendo.io/mcp/v0/shttp",
+  "maint": "Official (Pendo)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "bitquery",
+  "name": "Bitquery",
+  "cat": "Databases",
+  "link": "https://docs.bitquery.io/docs/mcp/cursor/",
+  "desc": "On-chain data across many blockchains.",
+  "url": "https://mcp.bitquery.io/mcp",
+  "maint": "Official (Bitquery)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "attio",
+  "name": "Attio",
+  "cat": "Productivity & comms",
+  "link": "https://docs.attio.com/mcp/overview",
+  "desc": "CRM contacts, companies, deals and lists.",
+  "url": "https://mcp.attio.com/mcp",
+  "maint": "Official (Attio)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "aweber",
+  "name": "AWeber",
+  "cat": "Productivity & comms",
+  "link": "https://www.aweber.com/ai/aweber-mcp.htm",
+  "desc": "Lists, subscribers and email campaigns.",
+  "url": "https://mcp.aweber.com/mcp",
+  "maint": "Official (AWeber)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "bird",
+  "name": "Bird",
+  "cat": "Productivity & comms",
+  "link": "https://bird.com/ai/mcp",
+  "desc": "Messaging, channels and contacts.",
+  "url": "https://mcp.bird.com",
+  "maint": "Official (Bird)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "clay",
+  "name": "Clay",
+  "cat": "Productivity & comms",
+  "link": "https://university.clay.com/docs/connect-to-clay-mcp",
+  "desc": "Routines, searches and prospecting tables.",
+  "url": "https://api.clay.com/v3/mcp",
+  "maint": "Official (Clay)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "commonroom",
+  "name": "Common Room",
+  "cat": "Productivity & comms",
+  "link": "https://www.commonroom.io/docs/using-common-room/mcp-server/",
+  "desc": "Contacts, organizations, activities and segments.",
+  "url": "https://mcp.commonroom.io/mcp",
+  "maint": "Official (Common Room)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "mailerlite",
+  "name": "MailerLite",
+  "cat": "Productivity & comms",
+  "link": "https://developers.mailerlite.com/mcp",
+  "desc": "Subscribers, groups, campaigns and automations.",
+  "url": "https://mcp.mailerlite.com/mcp",
+  "maint": "Official (MailerLite)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "woodpeckerco",
+  "name": "Woodpecker",
+  "cat": "Productivity & comms",
+  "link": "https://developers.woodpecker.co/docs/mcp/connect-claude/",
+  "desc": "Cold email campaigns, prospects and mailboxes.",
+  "url": "https://api.woodpecker.co/mcp/v1",
+  "maint": "Official (Woodpecker)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "userjot",
+  "name": "UserJot",
+  "cat": "Productivity & comms",
+  "link": "https://userjot.com/mcp",
+  "desc": "Support, help articles and feature requests.",
+  "url": "https://api.userjot.com/v1/mcp",
+  "maint": "Official (UserJot)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "gocardless",
+  "name": "GoCardless",
+  "cat": "Payments & commerce",
+  "link": "https://docs.gocardless.com/docs/developer-resources/mcp",
+  "desc": "Direct debit and bank payments.",
+  "url": "https://mcp.gocardless.com",
+  "maint": "Official (GoCardless)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "mercury",
+  "name": "Mercury",
+  "cat": "Payments & commerce",
+  "link": "https://docs.mercury.com/reference/books-mcp-setup",
+  "desc": "Accounts, balances, transactions and cards (read-only).",
+  "url": "https://mcp.mercury.com/mcp",
+  "maint": "Official (Mercury)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "pocketsmith",
+  "name": "PocketSmith",
+  "cat": "Payments & commerce",
+  "link": "https://developers.pocketsmith.com/docs/pocketsmith-mcp-server.md",
+  "desc": "Accounts, transactions, categories and budgets.",
+  "url": "https://mcp.pocketsmith.com",
+  "maint": "Official (PocketSmith)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "descript",
+  "name": "Descript",
+  "cat": "Design & content",
+  "link": "https://help.descript.com/api-and-mcp/mcp-custom",
+  "desc": "Audio and video editing and transcripts.",
+  "url": "https://api.descript.com/v2/mcp",
+  "maint": "Official (Descript)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "eraser",
+  "name": "Eraser",
+  "cat": "Design & content",
+  "link": "https://docs.eraser.io/mcp",
+  "desc": "Diagrams, files and folders.",
+  "url": "https://app.eraser.io/api/mcp",
+  "maint": "Official (Eraser)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "imagekitio",
+  "name": "ImageKit",
+  "cat": "Design & content",
+  "link": "https://imagekit.io/docs/build-with-ai",
+  "desc": "Media files, folders, tags and cache.",
+  "url": "https://imagekit.io/mcp/dam",
+  "maint": "Official (ImageKit)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "kapwing",
+  "name": "Kapwing",
+  "cat": "Design & content",
+  "link": "https://www.kapwing.com/mcp",
+  "desc": "Video editing, captions, translation and dubbing.",
+  "url": "https://www.kapwing.com/mcp",
+  "maint": "Official (Kapwing)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "lottiefiles",
+  "name": "LottieFiles",
+  "cat": "Design & content",
+  "link": "https://lottiefiles.com/mcp",
+  "desc": "Lottie animations, layers and video export.",
+  "url": "https://creator.mcp.lottiefiles.com/mcp",
+  "maint": "Official (LottieFiles)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "mobbin",
+  "name": "Mobbin",
+  "cat": "Design & content",
+  "link": "https://mobbin.com/mcp.md",
+  "desc": "Real app screens and flows.",
+  "url": "https://api.mobbin.com/mcp",
+  "maint": "Official (Mobbin)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "whimsical",
+  "name": "Whimsical",
+  "cat": "Design & content",
+  "link": "https://whimsical.com/integrations/mcp",
+  "desc": "Flowcharts, mind maps and wireframes.",
+  "url": "https://mcp.whimsical.com/mcp",
+  "maint": "Official (Whimsical)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "wix",
+  "name": "Wix",
+  "cat": "Design & content",
+  "link": "https://dev.wix.com/docs/sdk/articles/use-the-wix-mcp/about-the-wix-mcp",
+  "desc": "Sites, stores, bookings and CRM.",
+  "url": "https://mcp.wix.com/mcp",
+  "maint": "Official (Wix)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "wordpresscom",
+  "name": "WordPress.com",
+  "cat": "Design & content",
+  "link": "https://wordpress.com/ai/mcp/",
+  "desc": "Sites, posts, pages, media and comments.",
+  "url": "https://public-api.wordpress.com/wpcom/v2/mcp/v1",
+  "maint": "Official (Automattic)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "magic-patterns",
+  "name": "Magic Patterns",
+  "cat": "Design & content",
+  "link": "https://www.magicpatterns.com/docs/documentation/features/mcp-server/overview.md",
+  "desc": "AI-made and edited interface designs.",
+  "url": "https://mcp.magicpatterns.com/mcp",
+  "maint": "Official (Magic Patterns)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "agilitycms",
+  "name": "Agility CMS",
+  "cat": "Design & content",
+  "link": "https://agilitycms.com/docs/developers/agility-cms-mcp-server",
+  "desc": "Site content, pages, models and assets.",
+  "url": "https://mcp.agilitycms.com/api/mcp",
+  "maint": "Official (Agility CMS)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "brightdata",
+  "name": "Bright Data",
+  "cat": "Browser & web",
+  "link": "https://brightdata.com/ai/mcp-server",
+  "desc": "Web search, scraping and browsing.",
+  "url": "https://mcp.brightdata.com/mcp",
+  "maint": "Official (Bright Data)",
+  "auth": "OAuth or API key"
+ },
+ {
+  "id": "roboflow",
+  "name": "Roboflow",
+  "cat": "Dev & code",
+  "link": "https://roboflow.com/mcp",
+  "desc": "Vision projects, images, annotation and training.",
+  "url": "https://mcp.roboflow.com/mcp",
+  "maint": "Official (Roboflow)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "scrapfly",
+  "name": "Scrapfly",
+  "cat": "Browser & web",
+  "link": "https://scrapfly.io/docs/mcp/getting-started",
+  "desc": "Scraping with anti-bot bypass and screenshots.",
+  "url": "https://mcp.scrapfly.io/mcp",
+  "maint": "Official (Scrapfly)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "extend",
+  "name": "Extend",
+  "cat": "Dev & code",
+  "link": "https://docs.extend.ai/mcp",
+  "desc": "Turn documents into structured data.",
+  "url": "https://mcp.extend.ai/mcp",
+  "maint": "Official (Extend)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "opper",
+  "name": "Opper",
+  "cat": "Dev & code",
+  "link": "https://opper.ai/mcp",
+  "desc": "Use the Opper AI gateway: models, keys and usage.",
+  "url": "https://api.opper.ai/mcp",
+  "maint": "Official (Opper)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "softr",
+  "name": "Softr",
+  "cat": "Databases",
+  "link": "https://docs.softr.io/mcp/connect",
+  "desc": "Databases, tables, fields and records.",
+  "url": "https://mcp.softr.io/mcp",
+  "maint": "Official (Softr)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "knack",
+  "name": "Knack",
+  "cat": "Databases",
+  "link": "https://docs.knack.com/docs/mcp",
+  "desc": "No-code databases, structure and records.",
+  "url": "https://mcp.knack.com/mcp",
+  "maint": "Official (Knack)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "cdbx",
+  "name": "cdbx",
+  "cat": "Dev & code",
+  "link": "https://cdbx.ai/docs/how-to-use-cdbx/mcp-server",
+  "desc": "Run code in sandboxes in many languages.",
+  "url": "https://cdbx.ai/api/mcp/server",
+  "maint": "Official (cdbx)",
+  "auth": "OAuth or API key"
+ },
+ {
+  "id": "cloudflare-bindings",
+  "name": "Cloudflare Bindings",
+  "cat": "Cloud & infra",
+  "link": "https://github.com/cloudflare/mcp-server-cloudflare",
+  "desc": "Workers, KV, R2 and D1.",
+  "url": "https://bindings.mcp.cloudflare.com/mcp",
+  "maint": "Official (Cloudflare)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "cloudflare-observability",
+  "name": "Cloudflare Observability",
+  "cat": "Cloud & infra",
+  "link": "https://github.com/cloudflare/mcp-server-cloudflare",
+  "desc": "Worker logs and analytics.",
+  "url": "https://observability.mcp.cloudflare.com/mcp",
+  "maint": "Official (Cloudflare)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "honeycomb",
+  "name": "Honeycomb",
+  "cat": "Observability",
+  "link": "https://docs.honeycomb.io/integrations/mcp/configuration-guide",
+  "desc": "Datasets, queries, SLOs and triggers.",
+  "url": "https://mcp.honeycomb.io/mcp",
+  "maint": "Official (Honeycomb)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "logfire",
+  "name": "Logfire",
+  "cat": "Observability",
+  "link": "https://pydantic.dev/docs/logfire/guides/mcp-server/",
+  "desc": "Traces and metrics with SQL, dashboards and alerts.",
+  "url": "https://logfire-us.pydantic.dev/mcp",
+  "maint": "Official (Pydantic)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "amplitude",
+  "name": "Amplitude",
+  "cat": "Observability",
+  "link": "https://amplitude.com/docs/amplitude-ai/amplitude-mcp",
+  "desc": "Charts, events, users and experiments.",
+  "url": "https://mcp.amplitude.com/mcp",
+  "maint": "Official (Amplitude)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "dodopayments",
+  "name": "Dodo Payments",
+  "cat": "Payments & commerce",
+  "link": "https://docs.dodopayments.com/developer-resources/mcp-server",
+  "desc": "Payments, subscriptions, customers and refunds.",
+  "url": "https://mcp.dodopayments.com/mcp",
+  "maint": "Official (Dodo Payments)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "prismic",
+  "name": "Prismic",
+  "cat": "Design & content",
+  "link": "https://prismic.io/docs/ai",
+  "desc": "Site content, assets and releases.",
+  "url": "https://mcp.prismic.io/mcp",
+  "maint": "Official (Prismic)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "astro-docs",
+  "name": "Astro Docs",
+  "cat": "Docs & knowledge",
+  "link": "https://docs.astro.build/en/guides/build-with-ai/",
+  "desc": "Astro framework documentation.",
+  "url": "https://mcp.docs.astro.build/mcp",
+  "maint": "Official (Astro)"
+ },
+ {
+  "id": "globalping",
+  "name": "Globalping",
+  "cat": "Cloud & infra",
+  "link": "https://github.com/jsdelivr/globalping-mcp-server",
+  "desc": "Network measurements from probes worldwide.",
+  "url": "https://mcp.globalping.dev/mcp",
+  "maint": "Official (Globalping)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "dice",
+  "name": "Dice",
+  "cat": "Productivity & comms",
+  "link": "https://www.dice.com/about/mcp",
+  "desc": "Tech jobs by role, company and location.",
+  "url": "https://mcp.dice.com/mcp",
+  "maint": "Official (Dice)"
+ },
+ {
+  "id": "glide",
+  "name": "Glide",
+  "cat": "Dev & code",
+  "link": "https://www.glideapps.com/docs/mcp",
+  "desc": "Projects, apps, data and workflows.",
+  "url": "https://mcp.glideapps.dev/mcp",
+  "maint": "Official (Glide)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "aws-marketplace",
+  "name": "AWS Marketplace",
+  "cat": "Cloud & infra",
+  "link": "https://docs.aws.amazon.com/marketplace/latest/developerguide/marketplace-mcp-server.html",
+  "desc": "Marketplace software, data and services.",
+  "url": "https://marketplace-mcp.us-east-1.api.aws/mcp",
+  "maint": "Official (AWS)"
+ },
+ {
+  "id": "jam",
+  "name": "Jam",
+  "cat": "Dev & code",
+  "link": "https://jam.dev/docs/jam-mcp",
+  "desc": "Bug reports, recordings, logs and requests.",
+  "url": "https://mcp.jam.dev/mcp",
+  "maint": "Official (Jam)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "anvil",
+  "name": "Anvil",
+  "cat": "Dev & code",
+  "link": "https://www.useanvil.com/mcp/",
+  "desc": "PDF filling, e-signatures and webforms.",
+  "url": "https://mcp.useanvil.com",
+  "maint": "Official (Anvil)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "ipregistry",
+  "name": "Ipregistry",
+  "cat": "Dev & code",
+  "link": "https://ipregistry.co/docs/mcp",
+  "desc": "IP geolocation and network data.",
+  "url": "https://mcp.ipregistry.co/mcp",
+  "maint": "Official (Ipregistry)",
+  "auth": "OAuth"
+ },
+ {
+  "id": "consensus",
+  "name": "Consensus",
+  "cat": "Docs & knowledge",
+  "link": "https://docs.consensus.app/consensus-mcp",
+  "desc": "Search across research papers.",
+  "url": "https://mcp.consensus.app/mcp",
+  "maint": "Official (Consensus)",
+  "auth": "OAuth"
  }
 ]
